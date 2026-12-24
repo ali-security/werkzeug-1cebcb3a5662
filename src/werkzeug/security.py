@@ -179,7 +179,8 @@ def safe_join(directory: str, *untrusted: str) -> str | None:
             or (
                 os.name == "nt"
                 and any(
-                    p.partition(".")[0].strip().upper() in _windows_device_files
+                    p.partition(":")[0].partition(".")[0].strip().upper()
+                    in _windows_device_files
                     for p in part.split("/")
                 )
             )
